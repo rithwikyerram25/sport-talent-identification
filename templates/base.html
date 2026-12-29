@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCOUT TALENT &bull; Elite Sports Biometrics & Selection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,700&family=Inter:wght@300;400;500;600;700;800&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'scout-dark': '#090d16',
+                        'scout-surface': '#0f1624',
+                        'scout-panel': '#162033',
+                        'scout-border': '#24324a',
+                        'scout-border-bright': '#334766',
+                        'scout-neon': '#38bdf8',
+                        'scout-neon-glow': 'rgba(56, 189, 248, 0.18)',
+                        'scout-cyan': '#34d399',
+                        'scout-accent': '#f43f5e',
+                        'scout-accent-glow': 'rgba(244, 63, 94, 0.18)',
+                        'scout-gold': '#facc15',
+                        'scout-muted': '#94a3b8',
+                        'scout-light': '#f1f5f9'
+                    },
+                    fontFamily: {
+                        'sport': ['Teko', 'sans-serif'],
+                        'tech': ['Chakra Petch', 'sans-serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #090d16;
+            color: #f1f5f9;
+            background-image: 
+                radial-gradient(circle at 12% 16%, rgba(56, 189, 248, 0.07) 0%, transparent 34%),
+                radial-gradient(circle at 88% 84%, rgba(244, 63, 94, 0.06) 0%, transparent 34%),
+                radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.04) 0%, transparent 42%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+        }
+
+        .sport-title {
+            font-family: 'Teko', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            line-height: 0.9;
+        }
+
+        .tech-font {
+            font-family: 'Chakra Petch', sans-serif;
+        }
+
+        .scoreboard-num {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .glass-panel {
+            background: linear-gradient(180deg, rgba(22, 32, 51, 0.9) 0%, rgba(15, 22, 36, 0.94) 100%);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(51, 71, 102, 0.55);
+            box-shadow: 0 12px 32px -6px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .glass-panel-neon {
+            background: linear-gradient(180deg, rgba(22, 32, 51, 0.92) 0%, rgba(15, 22, 36, 0.96) 100%);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            box-shadow: 0 8px 30px rgba(56, 189, 248, 0.1), inset 0 1px 0 0 rgba(56, 189, 248, 0.14);
+        }
+
+        .track-stripe {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(56, 189, 248, 0.08),
+                rgba(56, 189, 248, 0.08) 6px,
+                transparent 6px,
+                transparent 12px
+            );
+        }
+
+        /* Appealing Sports Action Buttons */
+        .btn-neon {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(52, 211, 153, 0.14));
+            border: 1px solid rgba(56, 189, 248, 0.75);
+            color: #7dd3fc;
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-neon:hover {
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            border-color: #7dd3fc;
+            color: #090d16;
+            box-shadow: 0 6px 24px rgba(56, 189, 248, 0.42);
+            transform: translateY(-1px);
+        }
+        .btn-neon:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.18), rgba(251, 113, 133, 0.12));
+            border: 1px solid rgba(244, 63, 94, 0.75);
+            color: #fda4af;
+            box-shadow: 0 4px 14px rgba(244, 63, 94, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-accent:hover {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+            border-color: #fda4af;
+            color: #ffffff;
+            box-shadow: 0 6px 24px rgba(244, 63, 94, 0.45);
+            transform: translateY(-1px);
+        }
+        .btn-accent:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* Polished Interactive Controls */
+        button, select, input[type="text"], input[type="password"], input[type="email"], input[type="number"], textarea {
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        button:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+        .nav-btn {
+            border-radius: 0.5rem;
+        }
+        .nav-btn:hover {
+            transform: translateX(2px);
+        }
+
+        /* Compact Nav Item Styling */
+        .nav-item-compact {
+            padding: 0.55rem 0.75rem;
+            font-size: 0.825rem;
+            letter-spacing: 0.04em;
+            transition: all 0.15s ease-in-out;
+        }
+
+        /* Subtle Arena Telemetry Grid */
+        .telemetry-grid {
+            background-size: 22px 22px;
+            background-image: linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #24324a;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        /* Toast styling */
+        #toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-sans select-none">
+    <div id="toast-container"></div>
+    {% block content %}{% endblock %}
+
+    <script>
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const borderColor = type === 'success' ? '#38bdf8' : type === 'error' ? '#f43f5e' : '#34d399';
+            toast.className = 'glass-panel p-3.5 rounded-lg border-l-4 text-xs font-semibold uppercase tracking-wider flex items-center shadow-2xl transition-all duration-300 transform translate-y-4 opacity-0';
+            toast.style.borderLeftColor = borderColor;
+            toast.style.minWidth = '260px';
+            toast.innerHTML = `
+                <div class="w-2 h-2 rounded-full mr-3 animate-ping" style="background-color: ${borderColor}"></div>
+                <div class="text-white flex-1">${message}</div>
+            `;
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>

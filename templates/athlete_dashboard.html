@@ -1,0 +1,1240 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex h-screen overflow-hidden bg-scout-dark">
+    <!-- Compact Sleek Sidebar (decreased size/length of nav bar items) -->
+    <aside class="w-52 md:w-56 bg-scout-surface border-r border-scout-border flex flex-col z-30 shrink-0">
+        <!-- Logo / Minimal Brand -->
+        <div class="p-4 border-b border-scout-border/60">
+            <div class="flex items-center space-x-2">
+                <div class="w-3 h-7 {% if role == 'athlete' %}bg-scout-neon{% else %}bg-scout-accent{% endif %}"></div>
+                <div>
+                    <h1 class="sport-title text-2xl tracking-wider text-white">
+                        SCOUT<span class="{% if role == 'athlete' %}text-scout-neon{% else %}text-scout-accent{% endif %}">TALENT</span>
+                    </h1>
+                    <p class="text-[10px] tech-font uppercase tracking-widest text-scout-muted">GOV RECRUITMENT &bull; {{ role }}</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Compact Nav Items -->
+        <nav class="flex-1 px-2.5 py-4 space-y-1 overflow-y-auto" id="nav-container">
+            <div class="px-2 pb-1 text-[10px] font-bold text-scout-muted/60 uppercase tracking-widest tech-font">Main Telemetry</div>
+            
+            <!-- Overview -->
+            <button onclick="showSection('overview', this)" class="nav-btn w-full flex items-center px-3 py-2 text-xs font-semibold rounded text-white bg-scout-panel border-l-2 {% if role == 'athlete' %}border-scout-neon text-scout-neon{% else %}border-scout-accent text-scout-accent{% endif %} transition-all">
+                <svg class="w-4 h-4 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                <span>Overview</span>
+            </button>
+
+            <!-- Video Analysis -->
+            <button onclick="showSection('upload', this)" class="nav-btn w-full flex items-center px-3 py-2 text-xs font-semibold rounded text-scout-muted hover:text-white hover:bg-scout-panel transition-all">
+                <svg class="w-4 h-4 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                <span>{% if role == 'athlete' %}Upload Video{% else %}Analyze Video{% endif %}</span>
+            </button>
+
+            <!-- Performance Profile (NEW) -->
+            <button onclick="showSection('performance', this)" class="nav-btn w-full flex items-center px-3 py-2 text-xs font-semibold rounded text-scout-muted hover:text-white hover:bg-scout-panel transition-all">
+                <svg class="w-4 h-4 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                <span>Performance</span>
+                <span class="ml-auto text-[9px] px-1.5 py-0.5 rounded bg-scout-border text-scout-cyan font-mono">BIOM</span>
+            </button>
+
+            <!-- Progress Tracker (NEW) -->
+            <button onclick="showSection('progress', this)" class="nav-btn w-full flex items-center px-3 py-2 text-xs font-semibold rounded text-scout-muted hover:text-white hover:bg-scout-panel transition-all">
+                <svg class="w-4 h-4 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
+                <span>Progress</span>
+                <span class="ml-auto text-[9px] px-1.5 py-0.5 rounded bg-scout-border text-scout-neon font-mono">+12%</span>
+            </button>
+
+            <div class="pt-3 px-2 pb-1 text-[10px] font-bold text-scout-muted/60 uppercase tracking-widest tech-font">Portal Management</div>
+
+            <!-- Opportunities -->
+            <button onclick="showSection('opportunities', this)" class="nav-btn w-full flex items-center px-3 py-2 text-xs font-semibold rounded text-scout-muted hover:text-white hover:bg-scout-panel transition-all">
+                <svg class="w-4 h-4 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                <span>Opportunities</span>
+            </button>
+
+            <!-- Profile -->
+            <button onclick="showSection('profile', this)" class="nav-btn w-full flex items-center px-3 py-2 text-xs font-semibold rounded text-scout-muted hover:text-white hover:bg-scout-panel transition-all">
+                <svg class="w-4 h-4 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                <span>Profile</span>
+            </button>
+
+            <!-- Settings -->
+            <button onclick="showSection('settings', this)" class="nav-btn w-full flex items-center px-3 py-2 text-xs font-semibold rounded text-scout-muted hover:text-white hover:bg-scout-panel transition-all">
+                <svg class="w-4 h-4 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path></svg>
+                <span>Settings</span>
+            </button>
+        </nav>
+        
+        <!-- Bottom Role & Exit -->
+        <div class="p-3 border-t border-scout-border/60 bg-scout-dark/40">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-[10px] font-mono text-scout-muted uppercase">SYS ID: {{ role[:3].upper() }}-2026</span>
+                <span class="w-2 h-2 rounded-full {% if role == 'athlete' %}bg-scout-neon animate-pulse{% else %}bg-scout-accent animate-pulse{% endif %}"></span>
+            </div>
+            <a href="{{ url_for('login') }}" class="w-full flex items-center justify-center px-3 py-1.5 text-xs text-scout-muted hover:text-red-400 bg-scout-panel hover:bg-red-950/30 rounded border border-scout-border transition-colors">
+                <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                Exit Session
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 overflow-y-auto relative z-10 flex flex-col">
+        <!-- Top Telemetry Bar -->
+        <header class="h-14 border-b border-scout-border/80 bg-scout-surface/90 backdrop-blur px-6 flex items-center justify-between sticky top-0 z-20">
+            <div class="flex items-center space-x-4">
+                <div class="text-xs uppercase font-bold text-scout-muted flex items-center">
+                    <span class="inline-block w-2 h-2 rounded-full mr-2 {% if role == 'athlete' %}bg-scout-neon{% else %}bg-scout-accent{% endif %}"></span>
+                    <span id="current-section-label">System Overview</span>
+                </div>
+                {% if role == 'selector' %}
+                <div class="h-4 w-px bg-scout-border"></div>
+                <div class="flex items-center space-x-2 text-xs">
+                    <span class="text-scout-muted text-[11px] uppercase">Active Scout Dossier:</span>
+                    <select id="selector-candidate-switch" onchange="switchCandidate(this.value)" class="bg-scout-panel border border-scout-border text-white text-xs px-2 py-1 rounded focus:outline-none focus:border-scout-cyan">
+                        {% for c in candidates %}
+                        <option value="{{ c.id }}">{{ c.name }} ({{ c.region }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="flex items-center space-x-3 text-xs">
+                <span class="font-mono text-scout-cyan text-[11px] bg-scout-cyan/10 px-2.5 py-1 rounded border border-scout-cyan/20">
+                    CALIBRATION: 1080P STATIC OPTICAL
+                </span>
+                <button onclick="showToast('Telemetry diagnostics: All motion optical filters optimal', 'info')" class="p-1.5 rounded hover:bg-scout-panel text-scout-muted hover:text-white border border-transparent hover:border-scout-border">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Body -->
+        <div class="p-6 md:p-8 flex-1">
+
+            <!-- ================= SECTION: OVERVIEW ================= -->
+            <div class="max-w-6xl mx-auto space-y-6 content-section" id="section-overview">
+                <!-- Hero Banner -->
+                <div class="glass-panel p-6 rounded-xl relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between border-l-4 {% if role == 'athlete' %}border-l-scout-neon{% else %}border-l-scout-accent{% endif %}">
+                    <div>
+                        <span class="text-[11px] font-mono uppercase tracking-widest text-scout-cyan">National Athletic Performance Register</span>
+                        <h2 class="sport-title text-4xl text-white mt-1">
+                            {% if role == 'athlete' %}ATHLETE DIAGNOSTIC DASHBOARD{% else %}GOVERNMENT TALENT RECRUITMENT CONSOLE{% endif %}
+                        </h2>
+                        <p class="text-xs text-scout-light mt-1 max-w-xl">
+                            Real-time biometric computer vision engine configured for optical reference plane long jump measurement.
+                        </p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex space-x-3">
+                        <button onclick="showSection('upload')" class="px-4 py-2.5 text-xs font-bold uppercase rounded-lg tracking-wider shadow-lg {% if role == 'athlete' %}btn-neon{% else %}btn-accent{% endif %}">
+                            + Analyze New Video
+                        </button>
+                        <button onclick="runQuickSimulation('long')" class="px-4 py-2.5 text-xs font-semibold uppercase rounded-lg tracking-wider bg-scout-panel/90 border border-scout-border-bright text-white hover:border-scout-neon hover:bg-scout-panel shadow-md">
+                            Simulate Run
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Metrics Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="glass-panel p-5 rounded-xl border border-scout-border border-t-2 border-t-scout-cyan hover:border-scout-cyan/50 transition-all">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[11px] uppercase font-semibold text-scout-muted tracking-wider">Long Jump Reach</span>
+                            <span class="text-[10px] font-mono text-scout-cyan bg-scout-cyan/10 px-2 py-0.5 rounded-full border border-scout-cyan/25">RUNWAY</span>
+                        </div>
+                        <div class="mt-3 flex items-baseline">
+                            <span class="sport-title scoreboard-num text-4xl text-white" id="stat-long-val">6.82</span>
+                            <span class="text-xs font-mono text-scout-cyan ml-1.5">METERS</span>
+                        </div>
+                        <div class="mt-2 text-[11px] text-scout-muted flex items-center">
+                            <svg class="w-3.5 h-3.5 mr-1 text-scout-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                            <span>Density ratio: 128.5 px/m</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-5 rounded-xl border border-scout-border border-t-2 border-t-scout-gold hover:border-scout-gold/50 transition-all">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[11px] uppercase font-semibold text-scout-muted tracking-wider">Hang Time Telemetry</span>
+                            <span class="text-[10px] font-mono text-scout-gold bg-scout-gold/10 px-2 py-0.5 rounded-full border border-scout-gold/25">AIRTIME</span>
+                        </div>
+                        <div class="mt-3 flex items-baseline">
+                            <span class="sport-title scoreboard-num text-4xl text-white" id="stat-hang-val">612</span>
+                            <span class="text-xs font-mono text-scout-gold ml-1.5">MS</span>
+                        </div>
+                        <div class="mt-2 text-[11px] text-scout-muted">Calculated ballistic flight arc</div>
+                    </div>
+
+                    <div class="glass-panel p-5 rounded-xl border border-scout-border border-t-2 border-t-scout-neon hover:border-scout-neon/50 transition-all">
+                        <div class="flex justify-between items-start">
+                            <span class="text-[11px] uppercase font-semibold text-scout-muted tracking-wider">Recruitment Tier</span>
+                            <span class="text-[10px] font-mono text-scout-neon bg-scout-neon/10 px-2 py-0.5 rounded-full border border-scout-neon/25">PODIUM TIER</span>
+                        </div>
+                        <div class="mt-3 flex items-baseline">
+                            <span class="sport-title text-3xl text-scout-neon" id="stat-tier-val">TIER 1 ELITE</span>
+                        </div>
+                        <div class="mt-2 text-[11px] text-scout-muted">Top 2% of Regional Competitors</div>
+                    </div>
+                </div>
+
+                <!-- 2-Column Overview Charts & Recent Trials -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="glass-panel p-6 rounded-xl col-span-2">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h3 class="sport-title text-2xl text-white">HISTORICAL PERFORMANCE TREND</h3>
+                                <p class="text-xs text-scout-muted">Bi-weekly distance recordings for long jump tests</p>
+                            </div>
+                            <div class="flex space-x-1.5 bg-scout-dark p-1 rounded border border-scout-border text-[11px]">
+                                
+                                <button onclick="updateOverviewChart('long')" id="overview-btn-long" class="px-2.5 py-1 rounded bg-scout-panel text-scout-cyan font-semibold">Long Jump</button>
+                            </div>
+                        </div>
+                        <div class="h-64 relative">
+                            <canvas id="overviewChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <h3 class="sport-title text-2xl text-white mb-1">OFFICIAL VERIFICATION</h3>
+                            <p class="text-xs text-scout-muted mb-4">Government criteria compliance checklist</p>
+                            
+                            <div class="space-y-3">
+                                <div class="p-3 bg-scout-dark/60 rounded border border-scout-border flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-2 h-2 rounded-full bg-scout-neon mr-2.5"></div>
+                                        <div>
+                                            <p class="text-xs text-white font-medium">Camera Static Stability</p>
+                                            <p class="text-[10px] text-scout-muted">&lt; 0.5% jitter detected</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-scout-neon">PASSED</span>
+                                </div>
+
+                                <div class="p-3 bg-scout-dark/60 rounded border border-scout-border flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-2 h-2 rounded-full bg-scout-neon mr-2.5"></div>
+                                        <div>
+                                            <p class="text-xs text-white font-medium">Reference Object Metric</p>
+                                            <p class="text-[10px] text-scout-muted">1.0m standard pole scale</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-scout-neon">CALIBRATED</span>
+                                </div>
+
+                                <div class="p-3 bg-scout-dark/60 rounded border border-scout-border flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <div class="w-2 h-2 rounded-full bg-scout-cyan mr-2.5"></div>
+                                        <div>
+                                            <p class="text-xs text-white font-medium">Take-Off Footing Boundary</p>
+                                            <p class="text-[10px] text-scout-muted">Zero foul line intrusion</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-scout-cyan">CLEAR</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-scout-border mt-4">
+                            <button onclick="showSection('performance')" class="w-full py-2.5 bg-scout-panel hover:bg-scout-border border border-scout-border text-white text-xs font-semibold rounded uppercase tracking-wider flex items-center justify-center transition-colors">
+                                View Biomechanical Breakdown
+                                <svg class="w-3.5 h-3.5 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SECTION: VIDEO ANALYSIS / UPLOAD ================= -->
+            <div class="max-w-5xl mx-auto hidden content-section space-y-6" id="section-upload">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="sport-title text-4xl text-white">COMPUTER VISION VIDEO TELEMETRY</h2>
+                        <p class="text-xs text-scout-muted">Upload high-frame static video footage for optical bounding analysis</p>
+                    </div>
+                    <div class="flex space-x-2">
+                        
+                        <button onclick="runQuickSimulation('long')" class="px-3 py-1.5 text-xs font-semibold uppercase rounded bg-scout-panel border border-scout-cyan/50 text-scout-cyan hover:bg-scout-cyan hover:text-black transition-all">
+                            Simulate Long Jump
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left: Upload & Config form -->
+                    <div class="glass-panel p-6 rounded-xl space-y-5 col-span-1">
+                        <form id="uploadForm" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-scout-muted mb-1.5">Select Event Category</label>
+                                <select id="sportType" name="sport_type" class="w-full bg-scout-dark border border-scout-border rounded p-2.5 text-white text-xs focus:outline-none focus:border-scout-cyan" onchange="toggleLongJumpFields()">
+                                    <option value="long">Long Jump (Distance with Reference Object)</option>
+                                </select>
+                            </div>
+
+                            <!-- Long jump reference calibration input -->
+                            <div id="longJumpFields" class="hidden p-3.5 bg-scout-dark/80 rounded border border-scout-border space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-bold uppercase text-scout-cyan">Reference Calibration</span>
+                                    <span class="text-[9px] font-mono text-scout-muted">METRIC PIXEL SCALE</span>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-scout-muted uppercase mb-1">Object Physical Length (Meters)</label>
+                                    <input type="number" step="0.05" name="ref_size" id="refSize" value="1.00" class="w-full bg-scout-surface border border-scout-border rounded p-2 text-white text-xs focus:outline-none focus:border-scout-cyan" placeholder="1.00" oninput="updatePixelDensityDisplay()">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-scout-muted uppercase mb-1">Reference Object Pixels in Frame</label>
+                                    <div class="flex items-center space-x-2">
+                                        <input type="number" name="ref_pixels" id="refPixels" value="130" class="w-24 bg-scout-surface border border-scout-border rounded p-2 text-white text-xs focus:outline-none focus:border-scout-cyan" oninput="updatePixelDensityDisplay()">
+                                        <input type="range" id="pixelSlider" min="50" max="350" value="130" class="flex-1 accent-scout-neon" oninput="document.getElementById('refPixels').value=this.value; updatePixelDensityDisplay();">
+                                    </div>
+                                    <div class="mt-1.5 flex justify-between text-[10px] text-scout-muted">
+                                        <span>Density: <strong id="density-calc" class="text-scout-cyan">130.0 px/m</strong></span>
+                                        <span>Accuracy: &plusmn;1.4cm</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- File Dropper -->
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-scout-muted mb-1.5">Static Video Source</label>
+                                <div class="border-2 border-dashed border-scout-border hover:border-scout-cyan/60 rounded-lg p-6 text-center cursor-pointer transition-colors bg-scout-dark/40" onclick="document.getElementById('videoFile').click()">
+                                    <svg class="w-8 h-8 mx-auto text-scout-muted mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                                    <p class="text-xs font-semibold text-white uppercase">Choose Video or Drop File</p>
+                                    <p class="text-[10px] text-scout-muted mt-1">MP4, MOV, WEBM (Static tripod capture)</p>
+                                    <input type="file" id="videoFile" name="video" class="hidden" accept="video/*" onchange="handleVideoSelection(event)">
+                                </div>
+                                <p id="fileNameDisplay" class="text-xs font-mono text-scout-neon mt-2 hidden truncate"></p>
+                            </div>
+
+                            <button type="button" onclick="submitVideo()" id="processBtn" class="w-full py-3 {% if role == 'athlete' %}btn-neon{% else %}btn-accent{% endif %} font-bold tracking-widest uppercase rounded text-xs">
+                                RUN OPTICAL PROCESSING
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Dynamic Video Monitor & Telemetry Output -->
+                    <div class="glass-panel p-6 rounded-xl col-span-1 lg:col-span-2 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                                    <span class="text-xs font-mono uppercase text-white font-semibold">Optical Feed Screen</span>
+                                </div>
+                                <div class="flex space-x-1.5 text-[10px] font-mono">
+                                    <button onclick="setPlaybackSpeed(0.25)" class="px-2 py-0.5 bg-scout-dark border border-scout-border rounded text-scout-muted hover:text-white">0.25x SLO-MO</button>
+                                    <button onclick="setPlaybackSpeed(0.5)" class="px-2 py-0.5 bg-scout-dark border border-scout-border rounded text-scout-muted hover:text-white">0.5x</button>
+                                    <button onclick="setPlaybackSpeed(1)" class="px-2 py-0.5 bg-scout-dark border border-scout-border rounded text-white">1.0x</button>
+                                </div>
+                            </div>
+
+                            <!-- Screen Container -->
+                            <div class="relative bg-black rounded-lg overflow-hidden border border-scout-border aspect-video flex items-center justify-center telemetry-grid" id="monitor-box">
+                                <video id="videoPreviewPlayer" class="w-full h-full object-contain hidden" controls loop muted playsinline></video>
+                                
+                                <canvas id="trackingOverlayCanvas" class="absolute inset-0 pointer-events-none w-full h-full"></canvas>
+
+                                <div id="videoPlaceholder" class="text-center p-6">
+                                    <svg class="w-12 h-12 mx-auto text-scout-border mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                    <p class="text-xs font-semibold text-scout-muted uppercase tracking-wider">No Video Loaded</p>
+                                    <p class="text-[10px] text-scout-muted/70 mt-1">Upload athlete trial or click "Simulate" to preview bounding telemetry</p>
+                                </div>
+
+                                <div id="analysisScanningBar" class="absolute inset-x-0 h-1 bg-scout-neon opacity-75 shadow-[0_0_15px_#38bdf8] hidden transition-all duration-300"></div>
+                            </div>
+                        </div>
+
+                        <!-- Live Output Cards -->
+                        <div id="resultsArea" class="mt-4 pt-4 border-t border-scout-border">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-mono uppercase text-scout-neon font-bold tracking-wider">Telemetry Diagnostics</span>
+                                <span class="text-[10px] font-mono text-scout-muted" id="result-method-tag">Awaiting execution</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center" id="result-metrics-grid">
+                                <div class="p-3 bg-scout-dark rounded border border-scout-border">
+                                    <p class="text-[10px] uppercase text-scout-muted">Measured Result</p>
+                                    <p class="sport-title text-2xl text-white mt-1" id="res-primary-val">--</p>
+                                </div>
+                                <div class="p-3 bg-scout-dark rounded border border-scout-border">
+                                    <p class="text-[10px] uppercase text-scout-muted">Takeoff Velocity</p>
+                                    <p class="sport-title text-2xl text-scout-cyan mt-1" id="res-velocity-val">--</p>
+                                </div>
+                                <div class="p-3 bg-scout-dark rounded border border-scout-border">
+                                    <p class="text-[10px] uppercase text-scout-muted">Flight Airtime</p>
+                                    <p class="sport-title text-2xl text-scout-gold mt-1" id="res-airtime-val">--</p>
+                                </div>
+                                <div class="p-3 bg-scout-dark rounded border border-scout-border">
+                                    <p class="text-[10px] uppercase text-scout-muted">Power Density</p>
+                                    <p class="sport-title text-2xl text-scout-neon mt-1" id="res-power-val">--</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SECTION: PERFORMANCE PROFILE (NEW) ================= -->
+            <div class="max-w-6xl mx-auto hidden content-section space-y-6" id="section-performance">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase text-scout-cyan tracking-widest">Biomechanical Kinematics</span>
+                        <h2 class="sport-title text-4xl text-white">ATHLETIC PERFORMANCE PROFILE</h2>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xs text-scout-muted uppercase">Selection Readiness Score:</span>
+                        <div class="flex items-center space-x-1.5 bg-scout-panel px-3 py-1.5 rounded border border-scout-neon/30">
+                            <span class="w-2.5 h-2.5 rounded-full bg-scout-neon animate-pulse"></span>
+                            <span class="sport-title text-2xl text-white" id="perf-readiness-score">94</span>
+                            <span class="text-[10px] font-mono text-scout-muted">/100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3-Column Performance Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Radar Chart: Biomechanical Attributes -->
+                    <div class="glass-panel p-6 rounded-xl flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="sport-title text-2xl text-white">ATTRIBUTE MATRIX</h3>
+                                <span class="text-[10px] font-mono text-scout-cyan">HEXAGON SCAN</span>
+                            </div>
+                            <p class="text-xs text-scout-muted mb-4">Multi-vector kinetic scoring assessed from static optical frame velocity</p>
+                            <div class="h-64 relative flex items-center justify-center">
+                                <canvas id="radarChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-scout-border text-[11px] text-scout-muted flex justify-between">
+                            <span>Strongest: <strong class="text-scout-neon">Explosive Force</strong></span>
+                            <span>Focus: <strong class="text-scout-gold">Landing Stability</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- Kinetic Power & Standards Bar Chart -->
+                    <div class="glass-panel p-6 rounded-xl col-span-1 lg:col-span-2 space-y-5">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="sport-title text-2xl text-white">NATIONAL BENCHMARK SPECTRUM</h3>
+                                <p class="text-xs text-scout-muted">Comparison against Government Sports Authority Qualification Standards</p>
+                            </div>
+                            <span class="text-[10px] font-mono text-scout-neon bg-scout-neon/10 px-2 py-0.5 rounded border border-scout-neon/20">
+                                TOP 2% NATIONWIDE
+                            </span>
+                        </div>
+
+                        <!-- Benchmark Tiers -->
+                        <div class="space-y-4">
+                            
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-semibold text-white">Long Jump Distance &bull; <span class="text-scout-cyan" id="perf-long-score">6.82 m</span></span>
+                                    <span class="text-scout-muted font-mono">National Benchmark: 6.50 m</span>
+                                </div>
+                                <div class="h-3 w-full bg-scout-dark rounded-full overflow-hidden p-0.5 border border-scout-border">
+                                    <div class="h-full bg-gradient-to-r from-scout-cyan to-scout-neon rounded-full transition-all duration-1000" id="long-bar-fill" style="width: 82%;"></div>
+                                </div>
+                                <div class="flex justify-between text-[10px] font-mono text-scout-muted mt-1">
+                                    <span>District (5.2m)</span>
+                                    <span>State (6.0m)</span>
+                                    <span>National Team (6.5m)</span>
+                                    <span class="text-scout-cyan font-bold">Olympic Pool (7.2m+)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4 Kinematic telemetry pills -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-scout-border">
+                            <div class="p-3 bg-scout-dark rounded border border-scout-border">
+                                <span class="text-[10px] text-scout-muted uppercase font-mono">Power-to-Mass</span>
+                                <p class="sport-title text-2xl text-white mt-1">54.2 <span class="text-xs text-scout-cyan">W/kg</span></p>
+                                <span class="text-[9px] text-scout-neon">Elite Threshold</span>
+                            </div>
+                            <div class="p-3 bg-scout-dark rounded border border-scout-border">
+                                <span class="text-[10px] text-scout-muted uppercase font-mono">Takeoff Velocity</span>
+                                <p class="sport-title text-2xl text-white mt-1">3.78 <span class="text-xs text-scout-cyan">m/s</span></p>
+                                <span class="text-[9px] text-scout-neon">High Explosiveness</span>
+                            </div>
+                            <div class="p-3 bg-scout-dark rounded border border-scout-border">
+                                <span class="text-[10px] text-scout-muted uppercase font-mono">Ground Contact</span>
+                                <p class="sport-title text-2xl text-white mt-1">210 <span class="text-xs text-scout-cyan">ms</span></p>
+                                <span class="text-[9px] text-scout-cyan">Rapid Elasticity</span>
+                            </div>
+                            <div class="p-3 bg-scout-dark rounded border border-scout-border">
+                                <span class="text-[10px] text-scout-muted uppercase font-mono">RSI Metric</span>
+                                <p class="sport-title text-2xl text-white mt-1">2.91</p>
+                                <span class="text-[9px] text-scout-neon">Tier 1 National</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scout Official Assessment & Endorsement Section -->
+                <div class="glass-panel p-6 rounded-xl flex flex-col md:flex-row items-center justify-between border-l-4 border-l-scout-cyan">
+                    <div class="space-y-1">
+                        <span class="text-[10px] font-mono text-scout-cyan uppercase">Government Talent Assessment</span>
+                        <h4 class="text-white font-bold text-base">RECOMMENDED ACTION: DIRECT PROVISIONAL SHORTLIST</h4>
+                        <p class="text-xs text-scout-light max-w-2xl">
+                            Biometric kinematics confirm high elastic energy return with optimal takeoff angle. Recommended for National Development Squad selection trials in New Delhi.
+                        </p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex space-x-2 shrink-0">
+                        <button onclick="showToast('Candidate dossier exported to National Selection Committee format', 'success')" class="px-4 py-2 bg-scout-panel border border-scout-border text-white text-xs font-semibold rounded hover:border-scout-cyan uppercase">
+                            Export Dossier
+                        </button>
+                        {% if role == 'selector' %}
+                        <button onclick="endorseCandidate()" class="px-4 py-2 bg-scout-accent text-white text-xs font-bold rounded uppercase hover:bg-red-600 transition-colors">
+                            Official Endorsement
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SECTION: PROGRESS TRACKER (NEW) ================= -->
+            <div class="max-w-6xl mx-auto hidden content-section space-y-6" id="section-progress">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase text-scout-neon tracking-widest">Longitudinal Tracking</span>
+                        <h2 class="sport-title text-4xl text-white">PROGRESS & DEVELOPMENT TIMELINE</h2>
+                    </div>
+                    <!-- Time Filters -->
+                    <div class="flex space-x-2 bg-scout-panel p-1 rounded-lg border border-scout-border text-xs">
+                        <button onclick="filterProgressTime('30d', this)" class="progress-filter-btn px-3 py-1.5 rounded font-semibold text-scout-muted hover:text-white">30 Days</button>
+                        <button onclick="filterProgressTime('90d', this)" class="progress-filter-btn px-3 py-1.5 rounded font-semibold text-scout-muted hover:text-white">90 Days</button>
+                        <button onclick="filterProgressTime('6m', this)" class="progress-filter-btn px-3 py-1.5 rounded font-semibold bg-scout-dark text-scout-neon border border-scout-neon/30">6 Months</button>
+                        <button onclick="filterProgressTime('all', this)" class="progress-filter-btn px-3 py-1.5 rounded font-semibold text-scout-muted hover:text-white">All-Time</button>
+                    </div>
+                </div>
+
+                <!-- Comprehensive Progress Chart -->
+                <div class="glass-panel p-6 rounded-xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                        <div>
+                            <h3 class="sport-title text-2xl text-white">LONGITUDINAL PERFORMANCE CURVE</h3>
+                            <p class="text-xs text-scout-muted">Tracking progress deltas from automated video analysis</p>
+                        </div>
+                        <div class="flex items-center space-x-4 text-xs">
+                            
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" id="toggle-long-line" checked onchange="toggleProgressDatasets()" class="accent-scout-cyan">
+                                <span class="text-white font-medium">Long Jump (m &times; 10)</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="h-72 relative">
+                        <canvas id="detailedProgressChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Dynamic Target Calculator & Trial Milestones -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Target Calculator Widget -->
+                    <div class="glass-panel p-6 rounded-xl col-span-1 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="sport-title text-2xl text-white">GOAL TARGET CALCULATOR</h3>
+                            <span class="text-[9px] font-mono text-scout-neon">AI PROJECTION</span>
+                        </div>
+                        <p class="text-xs text-scout-muted">Set an ambition milestone to simulate required power increase and training cycle duration.</p>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-[11px] text-scout-muted uppercase mb-1">Target Long Jump Distance (m)</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="number" id="calcTargetLong" value="7.0" step="0.5" class="w-full bg-scout-dark border border-scout-border rounded p-2 text-white text-xs focus:outline-none focus:border-scout-cyan" oninput="calculateGoalMetrics()">
+                                    <span class="text-xs font-mono text-scout-muted">M</span>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-scout-dark rounded border border-scout-border space-y-2">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-scout-muted">Required Delta:</span>
+                                    <span class="font-bold text-scout-neon" id="calc-delta">+0.5 m</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-scout-muted">Estimated Training Curve:</span>
+                                    <span class="font-bold text-white" id="calc-time">5.2 Weeks</span>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-scout-muted">Power Surge Required:</span>
+                                    <span class="font-bold text-scout-cyan" id="calc-power">+2.8 W/kg</span>
+                                </div>
+                            </div>
+                            <button onclick="showToast('Milestone goal registered in National Scout Tracking system', 'success')" class="w-full py-2 bg-scout-panel hover:bg-scout-border border border-scout-border text-white text-xs font-semibold uppercase rounded transition-colors">
+                                Lock Target Objective
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Milestones Verified Table -->
+                    <div class="glass-panel p-6 rounded-xl col-span-1 lg:col-span-2 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="sport-title text-2xl text-white">VERIFIED TRIAL LOG</h3>
+                                <span class="text-xs font-mono text-scout-muted">6 OFFICIAL SESSIONS</span>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs">
+                                    <thead>
+                                        <tr class="text-[10px] font-mono text-scout-muted uppercase border-b border-scout-border">
+                                            <th class="pb-2">Date</th>
+                                            <th class="pb-2">Sport Event</th>
+                                            <th class="pb-2">Result</th>
+                                            <th class="pb-2">Delta</th>
+                                            <th class="pb-2">Method</th>
+                                            <th class="pb-2 text-right">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-scout-border/60" id="trial-log-body">
+                                        
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SECTION: OPPORTUNITIES ================= -->
+            <div class="max-w-6xl mx-auto hidden content-section space-y-6" id="section-opportunities">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-[10px] font-mono uppercase text-scout-cyan tracking-widest">Government Programs</span>
+                        <h2 class="sport-title text-4xl text-white">RECRUITMENT & SELECTION TRIALS</h2>
+                    </div>
+                    <!-- Filter pills -->
+                    <div class="flex flex-wrap gap-2 text-xs">
+                        <button onclick="filterOpps('all', this)" class="opp-filter-btn px-3 py-1.5 rounded font-semibold bg-scout-panel text-scout-cyan border border-scout-cyan/30">All Programs</button>
+                        <button onclick="filterOpps('track', this)" class="opp-filter-btn px-3 py-1.5 rounded font-semibold bg-scout-dark text-scout-muted hover:text-white border border-scout-border">Track & Field</button>
+                        <button onclick="filterOpps('olympic', this)" class="opp-filter-btn px-3 py-1.5 rounded font-semibold bg-scout-dark text-scout-muted hover:text-white border border-scout-border">Olympic Pathway</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="opps-container">
+                    <!-- Opp 1 -->
+                    <div class="glass-panel p-6 rounded-xl flex flex-col justify-between border-t-2 border-t-scout-neon opp-card" data-category="track">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="sport-title text-2xl text-white">NATIONAL ATHLETICS DEVELOPMENT CAMP 2026</h3>
+                                <span class="px-2 py-0.5 bg-green-950 border border-green-800 text-green-400 text-[10px] font-mono font-bold rounded">OPEN REGISTRATION</span>
+                            </div>
+                            <p class="text-xs text-scout-light mb-4">
+                                Full-scholarship 12-week high performance training camp under international coaching staff. Requires verified minimum 6.5m long jump.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 text-[11px] font-mono text-scout-muted bg-scout-dark p-3 rounded border border-scout-border mb-4">
+                                <div>Location: NIS Patiala Complex</div>
+                                <div>Quota: 24 Athletes</div>
+                                <div>Closing Date: 15 Oct 2026</div>
+                                <div>Stipend: Full Govt Funding</div>
+                            </div>
+                        </div>
+                        <button onclick="applyForOpportunity('National Athletics Development Camp 2026')" class="w-full py-2.5 {% if role == 'athlete' %}btn-neon{% else %}btn-accent{% endif %} font-bold tracking-wider uppercase text-xs rounded transition-all">
+                            {% if role == 'athlete' %}Submit Biometric Dossier{% else %}Manage Applicants{% endif %}
+                        </button>
+                    </div>
+
+                    <!-- Opp 2 -->
+                    <div class="glass-panel p-6 rounded-xl flex flex-col justify-between border-t-2 border-t-scout-gold opp-card" data-category="olympic">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="sport-title text-2xl text-white">OLYMPIC PODIUM SCHEME (TOPS) SELECTION</h3>
+                                <span class="px-2 py-0.5 bg-yellow-950 border border-yellow-800 text-yellow-400 text-[10px] font-mono font-bold rounded">TIER 1 PROSPECTS</span>
+                            </div>
+                            <p class="text-xs text-scout-light mb-4">
+                                Elite national talent identification drive for Paris and Los Angeles target teams. Focuses on horizontal kinetic conversion.
+                            </p>
+                            <div class="grid grid-cols-2 gap-2 text-[11px] font-mono text-scout-muted bg-scout-dark p-3 rounded border border-scout-border mb-4">
+                                <div>Evaluation: Biomechanical Video</div>
+                                <div>Age Limit: 18 - 25 Yrs</div>
+                                <div>Closing Date: 01 Nov 2026</div>
+                                <div>Grant: National Sponsor Pool</div>
+                            </div>
+                        </div>
+                        <button onclick="applyForOpportunity('Olympic Podium Scheme Selection')" class="w-full py-2.5 {% if role == 'athlete' %}btn-neon{% else %}btn-accent{% endif %} font-bold tracking-wider uppercase text-xs rounded transition-all">
+                            {% if role == 'athlete' %}Request Selector Review{% else %}Review Shortlist{% endif %}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SECTION: PROFILE ================= -->
+            <div class="max-w-5xl mx-auto hidden content-section space-y-6" id="section-profile">
+                <div>
+                    <span class="text-[10px] font-mono uppercase text-scout-cyan tracking-widest">Dossier Details</span>
+                    <h2 class="sport-title text-4xl text-white">USER PROFILE & CREDENTIALS</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-panel p-6 rounded-xl text-center">
+                        <div class="w-24 h-24 mx-auto bg-scout-dark rounded-full border-2 {% if role == 'athlete' %}border-scout-neon{% else %}border-scout-accent{% endif %} flex items-center justify-center mb-4">
+                            <svg class="w-12 h-12 text-scout-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        </div>
+                        <h3 class="sport-title text-2xl text-white" id="prof-name">{% if role == 'athlete' %}Devraj Patel{% else %}Dr. Vikram Malhotra{% endif %}</h3>
+                        <p class="text-xs text-scout-cyan font-mono uppercase mb-4">{% if role == 'athlete' %}ID: ATH-9021 &bull; Track & Field{% else %}Chief Selector &bull; Athletics Fed{% endif %}</p>
+                        
+                        <div class="grid grid-cols-2 gap-2 text-left pt-4 border-t border-scout-border text-xs">
+                            <div>
+                                <span class="text-[10px] text-scout-muted font-mono uppercase">Height</span>
+                                <p class="text-white font-bold">186 cm</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-scout-muted font-mono uppercase">Weight</span>
+                                <p class="text-white font-bold">79 kg</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-scout-muted font-mono uppercase">Age</span>
+                                <p class="text-white font-bold">21 Years</p>
+                            </div>
+                            <div>
+                                <span class="text-[10px] text-scout-muted font-mono uppercase">Region</span>
+                                <p class="text-white font-bold">Gujarat</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-xl col-span-1 md:col-span-2 space-y-4">
+                        <div>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-scout-muted mb-2">Athletic Background & Biomechanics</h4>
+                            <p class="text-xs text-scout-light leading-relaxed">
+                                Specializing in explosive horizontal propulsion. Ranked in top 2% of the Western Zonal University championships. Video captures are conducted using a calibrated static optical tripod setup to assure compliance with National Sports Recruitment parameters.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-scout-border">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-scout-muted mb-3">Certified Performance Badges</h4>
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                
+                                <span class="px-3 py-1 bg-scout-dark border border-scout-cyan text-scout-cyan rounded font-mono text-[11px]">6.8M LONG JUMP</span>
+                                <span class="px-3 py-1 bg-scout-dark border border-scout-border text-scout-muted rounded font-mono text-[11px]">ZERO CALIBRATION FOUL</span>
+                                <span class="px-3 py-1 bg-scout-dark border border-scout-gold text-scout-gold rounded font-mono text-[11px]">CAMP SHORTLISTED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SECTION: SETTINGS ================= -->
+            <div class="max-w-4xl mx-auto hidden content-section space-y-6" id="section-settings">
+                <div>
+                    <span class="text-[10px] font-mono uppercase text-scout-cyan tracking-widest">Preferences</span>
+                    <h2 class="sport-title text-4xl text-white">PORTAL CONFIGURATION</h2>
+                </div>
+
+                <div class="space-y-5">
+                    <div class="glass-panel p-6 rounded-xl">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-scout-muted mb-4">Account Information</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[11px] text-scout-muted uppercase mb-1">Registered Name</label>
+                                <input type="text" id="setting-name" value="{% if role == 'athlete' %}Devraj Patel{% else %}Dr. Vikram Malhotra{% endif %}" class="w-full bg-scout-dark border border-scout-border rounded p-2.5 text-white text-xs focus:outline-none focus:border-scout-cyan">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-scout-muted uppercase mb-1">Official Email</label>
+                                <input type="email" id="setting-email" value="{% if role == 'athlete' %}athlete.devraj@sportsauthority.gov.in{% else %}selector.vikram@sportsauthority.gov.in{% endif %}" class="w-full bg-scout-dark border border-scout-border rounded p-2.5 text-white text-xs focus:outline-none focus:border-scout-cyan">
+                            </div>
+                        </div>
+                        <button onclick="saveSettings()" class="mt-4 px-4 py-2 bg-scout-panel hover:bg-scout-border border border-scout-border text-white text-xs font-semibold uppercase rounded transition-colors">
+                            Save Changes
+                        </button>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-xl space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-scout-muted mb-2">Notification & Telemetry Preferences</h4>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" checked class="accent-scout-neon">
+                            <span class="text-xs text-white">Receive SMS & Email notifications when Government Selectors inspect dossier</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" checked class="accent-scout-neon">
+                            <span class="text-xs text-white">Automatically calibrate optical video density using reference standards</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer">
+                            <input type="checkbox" class="accent-scout-neon">
+                            <span class="text-xs text-white">Publish anonymized biometric telemetry to National Sports Registry</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<!-- Dynamic JavaScript Execution Engine -->
+<script>
+    // State management
+    const ROLE = "{{ role }}";
+    let overviewChartInstance = null;
+    let radarChartInstance = null;
+    let progressChartInstance = null;
+
+    // Default mock series
+    let athleteData = {
+        
+        long_history: [6.10, 6.25, 6.40, 6.55, 6.70, 6.82],
+        dates: ['Jun 26', 'Jul 10', 'Jul 28', 'Aug 14', 'Sep 02', 'Sep 24'],
+        
+        long_dist: 6.82,
+        hang_time: 612
+    };
+
+    // Navigation Switcher (compact items)
+    function showSection(sectionName, element = null) {
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(sec => sec.classList.add('hidden'));
+
+        const target = document.getElementById('section-' + sectionName);
+        if (target) {
+            target.classList.remove('hidden');
+        }
+
+        // Update current label in header
+        const labelMap = {
+            'overview': 'System Overview',
+            'upload': ROLE === 'athlete' ? 'Video Telemetry Upload' : 'Video Telemetry Analysis',
+            'performance': 'Biomechanical Performance Profile',
+            'progress': 'Longitudinal Progress Tracker',
+            'opportunities': 'Selection Opportunities',
+            'profile': 'User Credentials & Profile',
+            'settings': 'Portal Configuration'
+        };
+        document.getElementById('current-section-label').textContent = labelMap[sectionName] || 'Scout Talent';
+
+        // Update active nav button state
+        const navBtns = document.querySelectorAll('.nav-btn');
+        navBtns.forEach(btn => {
+            btn.classList.remove('text-white', 'bg-scout-panel', 'border-l-2', 'border-scout-neon', 'border-scout-accent', 'text-scout-neon', 'text-scout-accent');
+            btn.classList.add('text-scout-muted');
+        });
+
+        if (element) {
+            element.classList.remove('text-scout-muted');
+            element.classList.add('text-white', 'bg-scout-panel', 'border-l-2', ROLE === 'athlete' ? 'border-scout-neon' : 'border-scout-accent');
+        }
+
+        // Initialize or resize charts dynamically when viewing their sections
+        if (sectionName === 'overview') {
+            initOverviewChart();
+        } else if (sectionName === 'performance') {
+            initRadarChart();
+        } else if (sectionName === 'progress') {
+            initProgressChart();
+            calculateGoalMetrics();
+        }
+    }
+
+    // Toggle Long jump specific reference object inputs
+    function toggleLongJumpFields() {
+        const sport = document.getElementById('sportType').value;
+        const box = document.getElementById('longJumpFields');
+        if (sport === 'long') {
+            box.classList.remove('hidden');
+        } else {
+            box.classList.add('hidden');
+        }
+    }
+
+    function updatePixelDensityDisplay() {
+        const size = parseFloat(document.getElementById('refSize').value) || 1.0;
+        const px = parseFloat(document.getElementById('refPixels').value) || 130;
+        const density = (px / size).toFixed(1);
+        document.getElementById('density-calc').textContent = density + ' px/m';
+    }
+
+    // Video Selection preview handler
+    function handleVideoSelection(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        document.getElementById('fileNameDisplay').textContent = 'Selected: ' + file.name;
+        document.getElementById('fileNameDisplay').classList.remove('hidden');
+
+        const videoPlayer = document.getElementById('videoPreviewPlayer');
+        const placeholder = document.getElementById('videoPlaceholder');
+        
+        videoPlayer.src = URL.createObjectURL(file);
+        videoPlayer.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        videoPlayer.play();
+        showToast('Optical feed initialized: ' + file.name, 'info');
+    }
+
+    function setPlaybackSpeed(speed) {
+        const video = document.getElementById('videoPreviewPlayer');
+        if (video) {
+            video.playbackRate = speed;
+            showToast('Playback velocity set to ' + speed + 'x', 'info');
+        }
+    }
+
+    // Simulated Jump Run (Instant dynamic testing for users without video files)
+    async function runQuickSimulation(sportType) {
+        document.getElementById('sportType').value = sportType;
+        toggleLongJumpFields();
+        showSection('upload');
+
+        const bar = document.getElementById('analysisScanningBar');
+        bar.classList.remove('hidden');
+        bar.style.top = '10%';
+
+        let topPos = 10;
+        const interval = setInterval(() => {
+            topPos = (topPos + 18) % 90;
+            bar.style.top = topPos + '%';
+        }, 120);
+
+        showToast('Scanning frames for motion displacement vectors...', 'info');
+
+        try {
+            const resp = await fetch('/simulate_analysis', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    sport_type: sportType,
+                    ref_size: document.getElementById('refSize')?.value || 1.0
+                })
+            });
+            const data = await resp.json();
+
+            clearInterval(interval);
+            bar.classList.add('hidden');
+
+            renderAnalysisResult(data, sportType);
+            showToast('Optical analysis complete: ' + (data.jump_height_cm ? data.jump_height_cm + 'cm' : data.jump_distance_m + 'm'), 'success');
+
+        } catch (e) {
+            clearInterval(interval);
+            bar.classList.add('hidden');
+            showToast('Simulation encountered network error', 'error');
+        }
+    }
+
+    // Submit Actual Video
+    async function submitVideo() {
+        const fileInput = document.getElementById('videoFile');
+        if (!fileInput.files[0]) {
+            showToast('Please select a video file or click "Simulate"', 'error');
+            return;
+        }
+
+        const bar = document.getElementById('analysisScanningBar');
+        bar.classList.remove('hidden');
+        bar.style.top = '10%';
+        let topPos = 10;
+        const scanTimer = setInterval(() => {
+            topPos = (topPos + 15) % 90;
+            bar.style.top = topPos + '%';
+        }, 120);
+
+        showToast('Processing optical frames with OpenCV contour engine...', 'info');
+
+        const formData = new FormData(document.getElementById('uploadForm'));
+        const sportType = document.getElementById('sportType').value;
+
+        try {
+            const response = await fetch('/upload_video', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+            clearInterval(scanTimer);
+            bar.classList.add('hidden');
+
+            renderAnalysisResult(data, sportType);
+            showToast('Processing completed successfully', 'success');
+        } catch (e) {
+            clearInterval(scanTimer);
+            bar.classList.add('hidden');
+            showToast('Video processing error occurred', 'error');
+        }
+    }
+
+    function renderAnalysisResult(data, sportType) {
+        document.getElementById('result-method-tag').textContent = data.method || 'Computer Vision Optical';
+
+        if (false) {
+            document.getElementById('res-primary-val').textContent = data.jump_height_cm + ' cm';
+            document.getElementById('res-velocity-val').textContent = data.takeoff_vel_ms + ' m/s';
+            document.getElementById('res-airtime-val').textContent = data.hang_time_ms + ' ms';
+            document.getElementById('res-power-val').textContent = data.power_wkg + ' W/kg';
+
+            // Also update main dashboard stats dynamically
+            
+            document.getElementById('stat-hang-val').textContent = data.hang_time_ms;
+            
+            
+        } else if (data.jump_distance_m !== undefined) {
+            document.getElementById('res-primary-val').textContent = data.jump_distance_m + ' m';
+            document.getElementById('res-velocity-val').textContent = data.horizontal_vel_ms + ' m/s';
+            document.getElementById('res-airtime-val').textContent = '740 ms';
+            document.getElementById('res-power-val').textContent = '56.4 W/kg';
+
+            // Update main dashboard stats dynamically
+            document.getElementById('stat-long-val').textContent = data.jump_distance_m;
+            athleteData.long_history.push(data.jump_distance_m);
+            if (athleteData.long_history.length > 7) athleteData.long_history.shift();
+        }
+
+        // Draw simulated tracking bounding box on canvas
+        drawBoundingOverlay(sportType);
+    }
+
+    function drawBoundingOverlay(sportType) {
+        const canvas = document.getElementById('trackingOverlayCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+
+        // Draw bounding box
+        const bx = canvas.width * 0.42;
+        const by = canvas.height * 0.25;
+        const bw = canvas.width * 0.16;
+        const bh = canvas.height * 0.55;
+        ctx.strokeRect(bx, by, bw, bh);
+
+        // Ground reference line
+        ctx.strokeStyle = '#f43f5e';
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(canvas.width * 0.2, canvas.height * 0.85);
+        ctx.lineTo(canvas.width * 0.8, canvas.height * 0.85);
+        ctx.stroke();
+
+        // Apex marker
+        ctx.fillStyle = '#38bdf8';
+        ctx.font = '10px monospace';
+        ctx.fillText('APEX TRACKED: + 6.82m', bx, by - 6);
+    }
+
+    // Chart.js: Overview Chart
+    function initOverviewChart() {
+        const ctx = document.getElementById('overviewChart');
+        if (!ctx) return;
+        if (overviewChartInstance) overviewChartInstance.destroy();
+
+        overviewChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: athleteData.dates,
+                datasets: [{
+                    label: 'Long Jump (m)',
+                    data: athleteData.long_history,
+                    borderColor: '#34d399',
+                    backgroundColor: 'rgba(52, 211, 153, 0.12)',
+                    tension: 0.35,
+                    fill: true,
+                    pointBackgroundColor: '#38bdf8',
+                    pointRadius: 4,
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { color: 'rgba(255, 255, 255, 0.04)' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+                    y: { grid: { color: 'rgba(255, 255, 255, 0.04)' }, ticks: { color: '#94a3b8', font: { size: 10 } } }
+                }
+            }
+        });
+    }
+
+    function updateOverviewChart(type) {
+        if (!overviewChartInstance) return;
+        overviewChartInstance.update();
+    }
+
+    // Chart.js: Radar Chart for Biomechanical Attributes
+    function initRadarChart() {
+        const ctx = document.getElementById('radarChart');
+        if (!ctx) return;
+        if (radarChartInstance) radarChartInstance.destroy();
+
+        radarChartInstance = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Explosive Force', 'Elasticity', 'Takeoff Velocity', 'Flight Balance', 'Landing Stability', 'RSI Metric'],
+                datasets: [{
+                    label: 'Kinematic Profile',
+                    data: [94, 88, 92, 85, 79, 91],
+                    borderColor: '#38bdf8',
+                    backgroundColor: 'rgba(56, 189, 248, 0.18)',
+                    pointBackgroundColor: '#38bdf8',
+                    borderWidth: 2,
+                    pointRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255, 255, 255, 0.08)' },
+                        grid: { color: 'rgba(255, 255, 255, 0.08)' },
+                        pointLabels: { color: '#f1f5f9', font: { size: 10, family: 'Inter' } },
+                        ticks: { display: false, max: 100, min: 20 }
+                    }
+                }
+            }
+        });
+    }
+
+    // Chart.js: Progress Chart
+    function initProgressChart() {
+        const ctx = document.getElementById('detailedProgressChart');
+        if (!ctx) return;
+        if (progressChartInstance) progressChartInstance.destroy();
+
+        progressChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Trial 1', 'Trial 2', 'Trial 3', 'Trial 4', 'Trial 5', 'Trial 6'],
+                datasets: [
+                    
+                    {
+                        label: 'Long Jump (m)',
+                        data: athleteData.long_history,
+                        borderColor: '#34d399',
+                        backgroundColor: 'rgba(52, 211, 153, 0.12)',
+                        tension: 0.3,
+                        pointBackgroundColor: '#38bdf8',
+                        pointRadius: 4,
+                        borderWidth: 2,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#f1f5f9', font: { size: 11 } } }
+                },
+                scales: {
+                    x: { grid: { color: 'rgba(255, 255, 255, 0.04)' }, ticks: { color: '#94a3b8' } },
+                    
+                    y1: {
+                        position: 'right',
+                        grid: { drawOnChartArea: false },
+                        ticks: { color: '#34d399' },
+                        title: { display: true, text: 'Long (m)', color: '#34d399' }
+                    }
+                }
+            }
+        });
+    }
+
+    function toggleProgressDatasets() {
+        if (!progressChartInstance) return;
+        
+        const showLong = document.getElementById('toggle-long-line').checked;
+        progressChartInstance.setDatasetVisibility(0, false);
+        progressChartInstance.setDatasetVisibility(1, showLong);
+        progressChartInstance.update();
+    }
+
+    function filterProgressTime(timeRange, btn) {
+        document.querySelectorAll('.progress-filter-btn').forEach(b => {
+            b.className = 'progress-filter-btn px-3 py-1.5 rounded font-semibold text-scout-muted hover:text-white';
+        });
+        btn.className = 'progress-filter-btn px-3 py-1.5 rounded font-semibold bg-scout-dark text-scout-neon border border-scout-neon/30';
+        showToast('Timeline filtered to: ' + timeRange.toUpperCase(), 'info');
+    }
+
+    // Dynamic Target Goal Calculator
+    function calculateGoalMetrics() {
+        const target = parseFloat(document.getElementById('calcTargetLong').value) || 7.0;
+        const current = athleteData.long_dist;
+        const delta = Math.max(0, target - current).toFixed(1);
+        
+        document.getElementById('calc-delta').textContent = '+' + delta + ' cm';
+        const weeks = (delta * 1.45).toFixed(1);
+        document.getElementById('calc-time').textContent = weeks + ' Weeks';
+        const power = (delta * 0.78).toFixed(1);
+        document.getElementById('calc-power').textContent = '+' + power + ' W/kg';
+    }
+
+    // Candidate Switcher for Government Selectors
+    async function switchCandidate(candidateId) {
+        showToast('Loading biometric dossier for candidate: ' + candidateId, 'info');
+        try {
+            const resp = await fetch('/api/candidates');
+            const candidates = await resp.json();
+            const cand = candidates.find(c => c.id === candidateId);
+            if (!cand) return;
+
+            // Update state
+            athleteData.long_dist = cand.long_m;
+            athleteData.long_dist = cand.long_m;
+                        athleteData.long_history = cand.history_long;
+
+            // Update stats
+                        document.getElementById('stat-long-val').textContent = cand.long_m;
+            document.getElementById('stat-hang-val').textContent = cand.hang_time_ms;
+            document.getElementById('stat-tier-val').textContent = cand.rank.toUpperCase();
+
+            // Update Performance page
+                        document.getElementById('perf-long-score').textContent = cand.long_m + ' m';
+                        document.getElementById('long-bar-fill').style.width = Math.min(100, (cand.long_m / 8.0) * 100) + '%';
+
+            // Refresh charts
+            if (overviewChartInstance) {
+                                overviewChartInstance.update();
+            }
+            if (progressChartInstance) {
+                                progressChartInstance.data.datasets[0].data = cand.history_long;
+                progressChartInstance.update();
+            }
+
+            showToast('Dossier updated: ' + cand.name + ' (' + cand.status + ')', 'success');
+        } catch (e) {
+            showToast('Failed to switch candidate', 'error');
+        }
+    }
+
+    function endorseCandidate() {
+        showToast('Official recommendation stamp applied. Sent to Ministry of Sports.', 'success');
+    }
+
+    function applyForOpportunity(title) {
+        showToast('Application submitted: ' + title, 'success');
+    }
+
+    function filterOpps(category, btn) {
+        document.querySelectorAll('.opp-filter-btn').forEach(b => {
+            b.className = 'opp-filter-btn px-3 py-1.5 rounded font-semibold bg-scout-dark text-scout-muted hover:text-white border border-scout-border';
+        });
+        btn.className = 'opp-filter-btn px-3 py-1.5 rounded font-semibold bg-scout-panel text-scout-cyan border border-scout-cyan/30';
+
+        const cards = document.querySelectorAll('.opp-card');
+        cards.forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+
+    function saveSettings() {
+        const name = document.getElementById('setting-name').value;
+        showToast('Settings saved for ' + name, 'success');
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+        initOverviewChart();
+    });
+</script>
+{% endblock %}
